@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ProfileController;
+use App\Http\Controllers\ProdukController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\DB;
 
@@ -90,4 +91,14 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('/profile/password', [ProfileController::class, 'updatePassword']);
     Route::post('/profile/photo', [ProfileController::class, 'updatePhoto']);
     Route::post('/logout', [AuthController::class, 'logout']);
+    
+    // Produk Routes (Modul 13)
+    Route::get('/produk/referensi', [ProdukController::class, 'referensi']);
+    Route::post('/produk/kategori', [ProdukController::class, 'storeKategori']);
+    Route::post('/produk/satuan', [ProdukController::class, 'storeSatuan']);
+    Route::get('/produk', [ProdukController::class, 'index']);
+    Route::post('/produk', [ProdukController::class, 'store']);
+    Route::get('/produk/{id}', [ProdukController::class, 'show']);
+    Route::put('/produk/{id}', [ProdukController::class, 'update']);
+    Route::delete('/produk/{id}', [ProdukController::class, 'destroy']);
 });
