@@ -3,6 +3,8 @@
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ProfileController;
 use App\Http\Controllers\ProdukController;
+use App\Http\Controllers\PelangganController;
+use App\Http\Controllers\SupplierController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\DB;
 
@@ -101,4 +103,18 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/produk/{id}', [ProdukController::class, 'show']);
     Route::put('/produk/{id}', [ProdukController::class, 'update']);
     Route::delete('/produk/{id}', [ProdukController::class, 'destroy']);
+    
+    // Pelanggan Routes (Modul 13)
+    Route::get('/pelanggan', [PelangganController::class, 'index']);
+    Route::post('/pelanggan', [PelangganController::class, 'store']);
+    Route::get('/pelanggan/{id}', [PelangganController::class, 'show']);
+    Route::put('/pelanggan/{id}', [PelangganController::class, 'update']);
+    Route::delete('/pelanggan/{id}', [PelangganController::class, 'destroy']);
+    
+    // Supplier Routes (Modul 13)
+    Route::get('/supplier', [SupplierController::class, 'index']);
+    Route::post('/supplier', [SupplierController::class, 'store']);
+    Route::get('/supplier/{id}', [SupplierController::class, 'show']);
+    Route::put('/supplier/{id}', [SupplierController::class, 'update']);
+    Route::delete('/supplier/{id}', [SupplierController::class, 'destroy']);
 });
