@@ -178,7 +178,7 @@ class ProdukController extends Controller
             'kategori_id' => 'required|exists:kategori,id',
             'satuan_id' => 'required|exists:satuan,id',
             'jumlah_stok' => 'required|integer|min:0',
-            'gambar' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120', // 5MB
+            'gambar' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120', // nullable, not required
         ]);
 
         if ($validator->fails()) {
