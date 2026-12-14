@@ -82,6 +82,60 @@ Route::post('/debug-upload', function (\Illuminate\Http\Request $request) {
     ]);
 });
 
+// Test migrations status (PUBLIC - for debugging only!)
+Route::get('/test-migrations', function () {
+    try {
+        $results = [
+            'database_connected' => true,
+            'tables' => [],
+            'modul13_status' => [],
+        ];
+        
+        // Get all tables
+        $tables = DB::select('SHOW TABLES');
+        $dbName = DB::getDatabaseName();
+        $tableKey = "Tables_in_{$dbName}";
+        
+        foreach ($tables as $table) {
+            $tableName = $table->$tableKey;
+            $results['tables'][] = $tableName;
+        }
+        
+        // Check Modul 13 tables
+        $modul13Tables = ['kategori', 'satuan', 'produk', 'stok_produk', 'pelanggan', 'supplier'];
+        foreach ($modul13Tables as $tableName) {
+            $exists = in_array($tableName, $results['tables']);
+            $count = 0;
+            
+            if ($exists) {
+                try {
+                    $count = DB::table($tableName)->count();
+                } catch (\Exception $e) {
+                    $count = 'error';
+                }
+            }
+            
+            $results['modul13_status'][$tableName] = [
+                'exists' => $exists,
+                'count' => $count,
+            ];
+        }
+        
+        $results['summary'] = [
+            'total_tables' => count($results['tables']),
+            'modul13_complete' => count(array_filter($modul13Tables, fn($t) => in_array($t, $results['tables']))) . '/' . count($modul13Tables),
+        ];
+        
+        return response()->json($results);
+        
+    } catch (\Exception $e) {
+        return response()->json([
+            'database_connected' => false,
+            'error' => $e->getMessage(),
+        ], 500);
+    }
+});
+
 // Endpoint Publik (Belum punya token)
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
